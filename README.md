@@ -1,169 +1,204 @@
 <a id="readme-top"></a>
 
-<!-- ESCUDOS DO PROJETO -->
+<!-- PROJECT SHIELDS -->
+<div align="center">
+
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![License: MIT][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 
-<!-- LOGOTIPO DO PROJETO -->
+</div>
+
+<!-- PROJECT HEADER -->
 <br />
 <div align="center">
-  <a href="https://github.com/alissonpef/flask_pdf_watermarker">
-    <img src="assets/logo.png" alt="Logo" width="150" height="150">
-  </a>
+  <h1>Flask PDF Watermarker</h1>
 
-  <h3 align="center">AquaMark 💧</h3>
+  <p>
+    <strong>Flask web application that applies configurable text or image watermarks to PDF files in memory.</strong>
+  </p>
 
-  <p align="center">
-    Uma aplicação web robusta em Flask para adicionar marcas d'água personalizadas (texto ou imagem) aos seus arquivos PDF, protegendo seus documentos de forma simples e eficiente.
-    <br />
-    <br />
-    <a href="https://github.com/alissonpef/flask_pdf_watermarker/issues/new?labels=bug&template=bug-report---.md">Reportar Bug</a>
+  <p>
+    <a href="#about-the-project">About</a>
     &middot;
-    <a href="https://github.com/alissonpef/flask_pdf_watermarker/issues/new?labels=enhancement&template=feature-request---.md">Solicitar Recurso</a>
+    <a href="#built-with">Tech Stack</a>
+    &middot;
+    <a href="#getting-started">Getting Started</a>
+    &middot;
+    <a href="#usage">Usage</a>
+    &middot;
+    <a href="#project-structure">Project Structure</a>
   </p>
 </div>
 
-<!-- ÍNDICE -->
+<!-- TABLE OF CONTENTS -->
 <details>
-  <summary>Índice</summary>
+  <summary><strong>Table of Contents</strong></summary>
   <ol>
     <li>
-      <a href="#sobre-o-projeto">Sobre O Projeto</a>
+      <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#construído-com">Construído Com</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#começando">Começando</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#pré-requisitos">Pré-requisitos</a></li>
-        <li><a href="#instalação">Instalação</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#environment-variables">Environment Variables</a></li>
       </ul>
     </li>
-    <li><a href="#uso">Uso</a></li>
-    <li><a href="#contribuindo">Contribuindo</a></li>
-    <li><a href="#licença">Licença</a></li>
-    <li><a href="#contato">Contato</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
-<!-- SOBRE O PROJETO -->
-## Sobre O Projeto
+---
 
-Este projeto resolve o problema de proteção de documentos, permitindo que usuários insiram identificações visuais (como logotipo ou texto de confidencialidade) antes de compartilhá-los. O funcionamento principal ocorre através do upload de um PDF pelo usuário, que pode escolher entre uma marca d'água de texto (customizando cor, fonte e tamanho) ou de imagem (fazendo o upload do arquivo). O sistema processa o arquivo no servidor, sobrepondo a marca d'água na opacidade e posição definidas, e retorna automaticamente o PDF final para download. O processamento é seguro, realizado em memória sem salvar os arquivos temporários no disco do servidor.
+## About The Project
 
-Principais características:
-* **Tipos de Marca d'Água:** Texto customizado ou imagem.
-* **Controle de Estilo Total:** Personalize opacidade, cor e tamanho da fonte.
-* **Processamento Seguro em Memória:** Uploads e edições feitas diretamente na memória.
-* **Interface Dinâmica:** O formulário se adapta com base no tipo escolhido.
+Flask PDF Watermarker processes uploaded PDF documents entirely in memory using `BytesIO` streams, avoiding temporary disk writes. Users can overlay either custom text (with configurable font size and color) or a PNG/JPEG image watermark, choosing between diagonal tiling or bottom-right placement and adjustable opacity.
 
-[![Screen Shot][product-screenshot]](assets/image.png)
+The overlay is rendered onto a canvas via ReportLab and Pillow, then merged page-by-page onto the original document with PyPDF2 before streaming the resulting file back as a download. The repository is configured for serverless deployment on Vercel via `vercel.json`.
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+![Flask PDF Watermarker UI](assets/image.png)
 
-### Construído Com
+### Built With
 
-* [![Python][Python]][Python-url]
-* [![Flask][Flask]][Flask-url]
-* [![HTML5][HTML5]][HTML5-url]
-* [![CSS3][CSS3]][CSS3-url]
-* [![PyPDF2][PyPDF2]][PyPDF2-url]
-* [![Ruff][Ruff]][Ruff-url]
+- [![Python][python-shield]][python-url]
+- [![Flask][flask-shield]][flask-url]
+- [![PyPDF2][pypdf2-shield]][pypdf2-url]
+- [![Ruff][ruff-shield]][ruff-url]
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- COMEÇANDO -->
-## Começando
+---
 
-Para executar uma cópia local funcionando, siga os passos abaixo. O gerenciamento de dependências é feito com a ferramenta `uv`.
+## Getting Started
 
-### Pré-requisitos
+### Prerequisites
 
-* uv
-  ```sh
-  curl -LsSf https://astral.sh/uv/install.sh | sh
-  ```
+- Python 3.12+ and `uv`
 
-### Instalação
+### Installation
 
-1. Clone o repositório
-   ```sh
-   git clone https://github.com/alissonpef/flask_pdf_watermarker.git
-   cd flask_pdf_watermarker
-   ```
-2. Sincronize as dependências e crie o ambiente virtual automaticamente
-   ```sh
-   uv sync
-   ```
-3. Crie as variáveis de ambiente baseadas no exemplo (se necessário)
-   ```sh
-   cp .env.example .env
-   ```
-4. Inicie o servidor de desenvolvimento
-   ```sh
-   uv run flask run
-   ```
+```bash
+git clone https://github.com/alissonpef/flask_pdf_watermarker.git
+cd flask_pdf_watermarker
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+# Copy environment template
+cp .env.example .env
 
-<!-- EXEMPLOS DE USO -->
-## Uso
-
-Acesse a aplicação em `http://127.0.0.1:5000` em seu navegador. Envie um arquivo PDF, escolha se deseja colocar uma marca d'água de texto ou imagem, ajuste a opacidade e posicione como preferir, depois clique em enviar para receber seu documento protegido.
-
-Para rodar a verificação de linter e formatação com o Ruff:
-```sh
-uv run ruff format .
-uv run ruff check .
+# Install dependencies
+uv sync --all-extras --dev
 ```
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+### Environment Variables
 
-<!-- CONTRIBUINDO -->
-## Contribuindo
+| Variable | Description | Required |
+| :--- | :--- | :--- |
+| `SECRET_KEY` | Flask session and CSRF token signing key | No |
 
-As contribuições são o que tornam a comunidade open source um lugar tão incrível para aprender, inspirar e criar. Qualquer contribuição que você fizer será **muito apreciada**.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-1. Faça o Fork do Projeto
-2. Crie a sua Branch de Funcionalidade (`git checkout -b feature/FuncionalidadeIncrivel`)
-3. Commit suas Mudanças (`git commit -m 'Adicione alguma FuncionalidadeIncrivel'`)
-4. Faça o Push para a Branch (`git push origin feature/FuncionalidadeIncrivel`)
-5. Abra um Pull Request
+---
 
-### Principais contribuidores:
+## Usage
+
+```bash
+# Run the development server
+uv run python main.py
+
+# Lint check
+uv run ruff check .
+
+# Format check
+uv run ruff format . --check
+```
+
+Once running, open `http://127.0.0.1:5000` in a browser, upload a PDF file, select text or image watermark options, and download the watermarked PDF.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Project Structure
+
+```text
+├── api/
+│   ├── __init__.py         # Package marker
+│   ├── forms.py            # WTForms upload and watermark validation
+│   ├── index.py            # Flask routes and file download response
+│   └── pdf_utils.py        # In-memory ReportLab/Pillow/PyPDF2 watermarking
+├── assets/                 # UI screenshot and logo
+├── static/                 # Stylesheets
+├── templates/              # Jinja2 HTML template
+├── .env.example            # Environment variables template
+├── LICENSE                 # MIT License
+├── main.py                 # Local development entrypoint
+├── pyproject.toml          # Dependencies and Ruff configuration
+├── vercel.json             # Vercel serverless routing configuration
+└── README.md               # Project documentation
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## Contributing
+
+Contributions are welcome. Follow the workflow below:
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Run tests and linter checks to ensure everything passes
+4. Commit your changes (`git commit -m 'feat: add xyz support'`)
+5. Push to the branch (`git push origin feature/your-feature`)
+6. Open a **Pull Request**
+
+### Contributors
 
 <a href="https://github.com/alissonpef/flask_pdf_watermarker/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=alissonpef/flask_pdf_watermarker" alt="imagem contrib.rocks" />
+  <img src="https://contrib.rocks/image?repo=alissonpef/flask_pdf_watermarker" alt="Project Contributors" />
 </a>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- LICENÇA -->
-## Licença
+---
 
-Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.
+## License
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+Distributed under the **MIT** License. See [`LICENSE`](LICENSE) for more information.
 
-<!-- CONTATO -->
-## Contato
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Alisson Pereira Ferreira - alissonpef@gmail.com - [LinkedIn](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+---
 
-Link do Projeto: [https://github.com/alissonpef/flask_pdf_watermarker](https://github.com/alissonpef/flask_pdf_watermarker)
+## Contact
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+**Álisson Pereira Ferreira**
+
+- Email: [alissonpef@gmail.com](mailto:alissonpef@gmail.com)
+- LinkedIn: [linkedin.com/in/alisson-pereira-ferreira](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+- GitHub: [@alissonpef](https://github.com/alissonpef)
+
+Repository: [https://github.com/alissonpef/flask_pdf_watermarker](https://github.com/alissonpef/flask_pdf_watermarker)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
 Made with ❤️ by **Alisson Pereira**.
 
-<!-- MARKDOWN LINKS & IMAGES -->
+<!-- MARKDOWN SHIELDS & URL REFERENCES -->
+
 [contributors-shield]: https://img.shields.io/github/contributors/alissonpef/flask_pdf_watermarker.svg?style=for-the-badge
 [contributors-url]: https://github.com/alissonpef/flask_pdf_watermarker/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/alissonpef/flask_pdf_watermarker.svg?style=for-the-badge
@@ -172,23 +207,15 @@ Made with ❤️ by **Alisson Pereira**.
 [stars-url]: https://github.com/alissonpef/flask_pdf_watermarker/stargazers
 [issues-shield]: https://img.shields.io/github/issues/alissonpef/flask_pdf_watermarker.svg?style=for-the-badge
 [issues-url]: https://github.com/alissonpef/flask_pdf_watermarker/issues
-[license-shield]: https://img.shields.io/github/license/alissonpef/flask_pdf_watermarker.svg?style=for-the-badge
-[license-url]: https://github.com/alissonpef/flask_pdf_watermarker/blob/main/LICENSE
+[license-shield]: https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://www.linkedin.com/in/alisson-pereira-ferreira/
-[Python]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[Python-url]: https://www.python.org/
-[Flask]: https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white
-[Flask-url]: https://flask.palletsprojects.com/
-[HTML5]: https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white
-[HTML5-url]: https://developer.mozilla.org/en-US/docs/Web/HTML
-[CSS3]: https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white
-[CSS3-url]: https://developer.mozilla.org/en-US/docs/Web/CSS
-[JavaScript]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
-[JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-[PyPDF2]: https://img.shields.io/badge/PyPDF2-FF4B4B?style=for-the-badge
-[PyPDF2-url]: https://pypdf2.readthedocs.io/
-[Ruff]: https://img.shields.io/badge/Ruff-E5A01D?style=for-the-badge
-[Ruff-url]: https://docs.astral.sh/ruff/
-[product-screenshot]: assets/image.png
-
+[python-shield]: https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white
+[python-url]: https://www.python.org/
+[flask-shield]: https://img.shields.io/badge/Flask-3.0-000000?style=for-the-badge&logo=flask&logoColor=white
+[flask-url]: https://flask.palletsprojects.com/
+[pypdf2-shield]: https://img.shields.io/badge/PyPDF2-3.0-3776AB?style=for-the-badge&logo=python&logoColor=white
+[pypdf2-url]: https://pypdf2.readthedocs.io/
+[ruff-shield]: https://img.shields.io/badge/Linter-Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=black
+[ruff-url]: https://docs.astral.sh/ruff/
